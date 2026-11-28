@@ -1,69 +1,44 @@
-# AFEVE — site institucional
+<p align="center">
+  <img src="marca/afeve-logo.svg" alt="AFEVE, Associação de Famílias da EMEI Vila Estrela" width="260">
+</p>
 
-Landing page da **AFEVE, Associação de Famílias da EMEI Vila Estrela** (Belo Horizonte, MG).
-Site estático: um `index.html` com CSS embutido, sem build e sem dependências, pronto para o GitHub Pages.
+<p align="center">
+  <a href="https://afevebh.github.io"><strong>afevebh.github.io</strong></a>
+</p>
 
-O conteúdo vem do objeto social do estatuto da associação (arts. 1º a 5º). O site não publica dados
-pessoais de associados ou da diretoria.
+# AFEVE
 
-## Estrutura
+A **AFEVE, Associação de Famílias da EMEI Vila Estrela**, reúne mães, pais e responsáveis das
+crianças da EMEI Vila Estrela, em Belo Horizonte (MG). Somos uma associação civil sem fins
+lucrativos, autônoma e parceira da escola. Trabalhamos pelo desenvolvimento das crianças, pela
+aproximação entre famílias, escola e comunidade e por uma educação infantil pública, gratuita,
+laica, inclusiva e de qualidade.
 
-```
-index.html          página única (HTML + CSS)
-marca/              logo e símbolo (SVG vetorial + PNG 2048px)
-ferramentas/        scripts de manutenção (não fazem parte do site)
-  gerar_logo.py       redesenha o logo em SVG a partir da fonte Montserrat
-  testar_responsivo.py  mede o hero em 13 tamanhos de tela e tira prints
-.nojekyll           faz o GitHub Pages servir os arquivos como estão
-```
+Este repositório guarda o site institucional da associação.
 
-### Arquivos da marca
+## O que tem aqui
 
-| Arquivo | Uso |
+| Pasta ou arquivo | O que é |
 |---|---|
-| `afeve-logo.svg` | Logo completo, fundo transparente |
-| `afeve-logo-fundo-escuro.svg` | Logo sobre fundo preto |
-| `afeve-simbolo.svg` | Só o símbolo (favicon, avatar, redes sociais) |
-| `*-2048.png`, `afeve-simbolo-1024.png` | Versões em PNG para quem não usa SVG |
+| `index.html` | O site, em uma página só |
+| `marca/` | Logo e símbolo da AFEVE, em SVG e PNG |
+| `ferramentas/` | Scripts para regerar o logo e testar o site em vários tamanhos de tela |
+| `docs/manutencao.md` | Como editar, testar e publicar o site |
 
-Cores: marrom `#6b3f17`, âmbar `#b57a1e`, dourado `#e8a80f`. Fontes do site: Young Serif (títulos)
-e Figtree (texto), carregadas do Google Fonts.
+## Logo
 
-## Ver localmente
+Os arquivos oficiais do logo ficam em [`marca/`](marca/):
 
-Abra o `index.html` no navegador, ou sirva a pasta:
+| Arquivo | Quando usar |
+|---|---|
+| [`afeve-logo.svg`](marca/afeve-logo.svg) | Logo completo, em fundo claro |
+| [`afeve-logo-fundo-escuro.svg`](marca/afeve-logo-fundo-escuro.svg) | Logo completo, em fundo escuro |
+| [`afeve-simbolo.svg`](marca/afeve-simbolo.svg) | Só o símbolo: foto de perfil, ícone, espaços pequenos |
+| `*-2048.png`, `afeve-simbolo-1024.png` | As mesmas versões em PNG, para quem não usa SVG |
 
-```sh
-python3 -m http.server 8000   # http://localhost:8000
-```
+Cores da marca: marrom `#6b3f17`, âmbar `#b57a1e` e dourado `#e8a80f`.
 
-## Testar a responsividade
+## Como o site é publicado
 
-O hero precisa ocupar a tela inteira sem transbordar em nenhum tamanho. O teste abre a página no
-Chrome com emulação de celular em 13 tamanhos (de 1920px a 320px, incluindo celular deitado), mede o
-hero e procura rolagem lateral. Sai com erro se algum tamanho falhar.
-
-```sh
-uv run --no-project --with playwright python ferramentas/testar_responsivo.py index.html ferramentas/prints
-```
-
-Usa o Google Chrome instalado na máquina. Os prints ficam em `ferramentas/prints/` (ignorada pelo git).
-
-## Publicação
-
-O site está no ar em **<https://afevebh.github.io>**, publicado pelo GitHub Pages a partir da branch
-`main` (pasta raiz) do repositório [`afevebh/afevebh.github.io`](https://github.com/afevebh/afevebh.github.io).
-Todo push na `main` republica o site em um ou dois minutos.
-
-### Domínio próprio (opcional)
-
-1. Registre o domínio no [registro.br](https://registro.br) (ex.: `afeve.org.br`; `.org.br` exige o CNPJ da associação).
-2. Em **Settings → Pages → Custom domain**, informe o domínio. O GitHub cria um arquivo `CNAME` no repositório.
-3. No registro.br, aponte o DNS para o GitHub Pages
-   ([instruções](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)) e marque **Enforce HTTPS**.
-
-## Pendências
-
-- **Contato:** a página ainda não tem e-mail, Instagram, WhatsApp ou formulário de associação.
-- **Domínio próprio:** se a associação registrar um domínio, troque `https://afevebh.github.io` pelo
-  novo endereço em `og:url`, `og:image` e `canonical` no `index.html`.
+O site é estático e é publicado pelo GitHub Pages. Toda alteração enviada para a branch `main`
+vai para o ar em um ou dois minutos. Os detalhes estão em [`docs/manutencao.md`](docs/manutencao.md).
