@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://afevebh.github.io"><strong>afevebh.github.io</strong></a>
+  <a href="https://afeve.org"><strong>afeve.org</strong></a>
 </p>
 
 # AFEVE

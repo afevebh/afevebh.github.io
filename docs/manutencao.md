@@ -35,27 +35,27 @@ git push
 
 O arquivo `.nojekyll` faz o GitHub Pages servir os arquivos como estão, sem processá-los.
 
-## Domínio próprio
+## Domínio
 
-1. **Verifique o domínio na organização**, para que ninguém mais possa usá-lo no GitHub Pages: em
-   *Settings → Pages* da organização, clique em *Add a domain* e crie no DNS o registro TXT que o
-   GitHub indicar.
-2. **Aponte o DNS para o GitHub Pages.** No registro.br, em *DNS → Editar zona*:
+O site responde em **afeve.org**. O domínio está no DNS da HostGator, verificado na organização
+`afevebh` (*Settings → Pages* da organização) e configurado no repositório (*Settings → Pages →
+Custom domain*, que também grava o arquivo `CNAME` na raiz).
 
-   | Tipo | Nome | Valor |
-   |---|---|---|
-   | A | *(vazio)* | `185.199.108.153` |
-   | A | *(vazio)* | `185.199.109.153` |
-   | A | *(vazio)* | `185.199.110.153` |
-   | A | *(vazio)* | `185.199.111.153` |
-   | CNAME | `www` | `afevebh.github.io.` |
+Registros de DNS, conforme a
+[documentação do GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site):
 
-3. **Informe o domínio no repositório**, em *Settings → Pages → Custom domain*. Quando o certificado
-   sair, marque *Enforce HTTPS*.
-4. **Atualize o endereço no `index.html`**: troque `https://afevebh.github.io` pelo novo domínio em
-   `og:url`, `og:image` e `canonical`. Essas tags montam a prévia do link no WhatsApp e nas redes.
+| Tipo | Nome | Valor |
+|---|---|---|
+| A | `afeve.org` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| AAAA | `afeve.org` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| CNAME | `www` | `afevebh.github.io.` |
+| TXT | `_github-pages-challenge-afevebh` | valor indicado pelo GitHub na verificação (não apague) |
 
-Referência: [documentação do GitHub sobre domínios no Pages](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+Não crie registros curinga (`*.afeve.org`): a documentação do GitHub alerta que eles abrem risco de
+alguém sequestrar subdomínios.
+
+Se o domínio mudar, troque `https://afeve.org` no `index.html` em `og:url`, `og:image` e
+`canonical`. Essas tags montam a prévia do link no WhatsApp e nas redes.
 
 ## Regerar o logo
 
