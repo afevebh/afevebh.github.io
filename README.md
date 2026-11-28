@@ -49,16 +49,11 @@ uv run --no-project --with playwright python ferramentas/testar_responsivo.py in
 
 Usa o Google Chrome instalado na máquina. Os prints ficam em `ferramentas/prints/` (ignorada pelo git).
 
-## Publicar no GitHub Pages
+## Publicação
 
-1. Crie uma organização para a associação no GitHub (gratuita): <https://github.com/organizations/plan>.
-2. Dentro dela, crie um repositório público chamado `<organização>.github.io` e envie este código:
-   ```sh
-   git remote add origin https://github.com/<organização>/<organização>.github.io.git
-   git push -u origin main
-   ```
-3. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-   O site sai em `https://<organização>.github.io` em um ou dois minutos.
+O site está no ar em **<https://afevebh.github.io>**, publicado pelo GitHub Pages a partir da branch
+`main` (pasta raiz) do repositório [`afevebh/afevebh.github.io`](https://github.com/afevebh/afevebh.github.io).
+Todo push na `main` republica o site em um ou dois minutos.
 
 ### Domínio próprio (opcional)
 
@@ -70,6 +65,5 @@ Usa o Google Chrome instalado na máquina. Os prints ficam em `ferramentas/print
 ## Pendências
 
 - **Contato:** a página ainda não tem e-mail, Instagram, WhatsApp ou formulário de associação.
-- **Prévia de link (WhatsApp, redes):** `og:image` aponta para um caminho relativo. Quando o endereço
-  final existir, troque por URL absoluta (ex.: `https://afeve.org.br/marca/afeve-logo-fundo-branco-2048.png`)
-  e adicione `<meta property="og:url">`.
+- **Domínio próprio:** se a associação registrar um domínio, troque `https://afevebh.github.io` pelo
+  novo endereço em `og:url`, `og:image` e `canonical` no `index.html`.
