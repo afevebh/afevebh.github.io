@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>AFEVE</title>
+<meta name="description" content="Associação de Famílias da EMEI Vila Estrela, em Belo Horizonte. Famílias e escola juntas pelo desenvolvimento das crianças e por uma educação infantil pública de qualidade.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AFEVE">
+<meta property="og:title" content="AFEVE, Associação de Famílias da EMEI Vila Estrela">
+<meta property="og:description" content="Famílias e escola juntas pelo desenvolvimento das crianças e por uma educação infantil pública de qualidade, em Belo Horizonte.">
+<meta property="og:image" content="marca/afeve-logo-fundo-branco-2048.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="marca/afeve-simbolo.svg">
+<link rel="apple-touch-icon" href="marca/afeve-simbolo-1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#ffffff,#1a130d);
+  --ink:light-dark(#2b1a0c,#f3ece4);
+  --muted:light-dark(#6a5644,#c2b3a3);
+  --line:light-dark(#ece3d9,#3a2c20);
+  --star:#e8a80f;
+  --board:light-dark(#4a2c12,#2a1b0e);
+  --on-board:#fbf4ea;
+  --on-board-muted:#e0cdb6;
+  --gutter:max(5vw,20px);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em;margin:0}
+p,ul,dl,dd{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+
+/* Topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.01em}
+.brand img{width:40px;height:auto;display:block}
+.menu{display:flex;gap:28px;font-size:15px;font-weight:500}
+.menu a{text-decoration:none;color:var(--muted)}
+.menu a:hover{color:var(--ink)}
+
+/* Abertura */
+.first{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;align-content:center;gap:40px;padding-block:clamp(16px,4svh,56px) clamp(32px,8svh,96px)}
+.hero h1{font-size:clamp(34px,min(6.4vw,9.2svh),82px);line-height:1.02;max-width:15ch}
+.hero p{margin-top:clamp(16px,3.2svh,28px);font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:32em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:clamp(20px,4.4svh,40px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-primary{background:var(--star);color:#2b1a0c}
+.btn-primary:hover{background:#f4b929}
+.btn.btn-quiet{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;padding-inline:2px}
+.star{width:min(100%,420px,calc(64svh * 276 / 326));justify-self:end;aspect-ratio:276/326}
+.star img{width:100%;height:100%;display:block;object-fit:contain;animation:settle .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes settle{from{transform:translateY(14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.star img{animation:none}}
+
+/* Seções: título à esquerda, conteúdo à direita */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(28px,3vw,38px);line-height:1.1}
+.lead{font-size:clamp(20px,2vw,24px);line-height:1.45;max-width:30em}
+.points{list-style:none;padding:0;margin-top:36px;display:grid;gap:22px;max-width:36em}
+.points li{padding-left:28px;position:relative;color:var(--muted)}
+.points li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;background:var(--star);clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,80% 100%,50% 78%,20% 100%,29% 61%,0 38%,37% 35%)}
+.points strong{color:var(--ink);font-weight:700}
+
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.act{padding-block:20px;border-bottom:1px solid var(--line)}
+.act:nth-child(-n+2){border-top:1px solid var(--line)}
+.act dt{font-weight:700;margin-bottom:4px}
+.act dd{color:var(--muted);font-size:16px}
+.areas{margin-top:40px;color:var(--muted);max-width:38em}
+.areas strong{color:var(--ink)}
+
+/* Faixa de princípios */
+.board{background:var(--board);color:var(--on-board)}
+.board .sec{border-top:0}
+.board .lead{color:var(--on-board)}
+.principles{margin-top:28px;color:var(--on-board-muted);max-width:36em}
+.neutral{margin-top:36px;padding-top:24px;border-top:1px solid rgba(251,244,234,.22);color:var(--on-board-muted);max-width:36em}
+
+/* Participe */
+.ways{list-style:none;padding:0;margin-top:32px;max-width:36em}
+.ways li{padding-block:14px;border-bottom:1px solid var(--line)}
+.ways li:first-child{border-top:1px solid var(--line)}
+
+footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:0;align-content:center}
+  .star{order:-1;width:clamp(76px,14svh,150px);justify-self:start;margin-bottom:clamp(14px,3svh,32px)}
+  .hero{padding-block:clamp(12px,3svh,48px) clamp(20px,4svh,64px)}
+  .hero h1{max-width:16ch}
+}
+@media (max-width:860px) and (max-height:620px){
+  .star{display:none}
+  .sec{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:640px){
+  .menu{display:none}
+  .top{padding-block:16px}
+  .hero h1{font-size:clamp(30px,min(9.6vw,5.8svh),46px);line-height:1.05}
+  .hero p{font-size:16.5px;line-height:1.55}
+  .btn{min-height:48px;padding:0 22px}
+}
+@media (max-height:480px){
+  .top{padding-block:10px}
+  .hero{padding-block:4px 12px}
+  .hero h1{font-size:clamp(26px,min(8vw,8svh),34px)}
+  .hero p{margin-top:10px;font-size:15.5px}
+  .actions{margin-top:14px}
+  .acts{grid-template-columns:minmax(0,1fr)}
+  .act:nth-child(2){border-top:0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap first">
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="marca/afeve-simbolo.svg" alt="">
+      AFEVE
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#o-que-fazemos">O que fazemos</a>
+      <a href="#como-trabalhamos">Como trabalhamos</a>
+      <a href="#participe">Participe</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Famílias e escola, juntas pela infância na Vila Estrela.</h1>
+      <p>Somos a Associação de Famílias da EMEI Vila Estrela, em Belo Horizonte. Trabalhamos pelo desenvolvimento das crianças e por uma educação infantil pública de qualidade.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#participe">Como participar</a>
+        <a class="btn btn-quiet" href="#quem-somos">Conheça a associação</a>
+      </div>
+    </div>
+    <div class="star"><img src="marca/afeve-simbolo.svg" alt="Símbolo da AFEVE: duas pessoas adultas e uma criança sob uma estrela"></div>
+  </section>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="sec" id="quem-somos">
+      <h2>Quem somos</h2>
+      <div>
+        <p class="lead">Somos mães, pais e responsáveis que caminham ao lado da escola, sempre de forma complementar e cooperativa, pensando no melhor para as crianças.</p>
+        <ul class="points">
+          <li><strong>Sem fins lucrativos.</strong> Uma associação civil de natureza educacional, cultural e de defesa de direitos, fundada em 2026.</li>
+          <li><strong>Autônoma e parceira.</strong> Somos independentes da direção da EMEI e da Secretaria Municipal de Educação, e trabalhamos em cooperação com elas.</li>
+          <li><strong>Não somos a Caixa Escolar.</strong> Não administramos recursos públicos da escola nem substituímos a Prefeitura em suas obrigações de manutenção, custeio e gestão.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="o-que-fazemos">
+      <h2>O que fazemos</h2>
+      <div>
+        <dl class="acts">
+          <div class="act"><dt>Projeto pedagógico</dt><dd>Apoiamos o projeto da escola junto à equipe gestora, às professoras e aos demais profissionais.</dd></div>
+          <div class="act"><dt>Família na escola</dt><dd>Estimulamos mães, pais e responsáveis a participar da vida escolar das crianças.</dd></div>
+          <div class="act"><dt>Cultura, esporte e lazer</dt><dd>Organizamos atividades culturais, recreativas, esportivas, artísticas e de formação para as famílias.</dd></div>
+          <div class="act"><dt>Inclusão</dt><dd>Promovemos a inclusão de crianças com deficiência, transtornos do desenvolvimento ou em situação de vulnerabilidade.</dd></div>
+          <div class="act"><dt>Uma escola melhor</dt><dd>Apoiamos melhorias de estrutura, segurança e acessibilidade, sem substituir o Poder Público.</dd></div>
+          <div class="act"><dt>Campanhas e oficinas</dt><dd>Primeira infância, parentalidade, saúde, nutrição, prevenção de violências e cidadania.</dd></div>
+          <div class="act"><dt>Recursos e parcerias</dt><dd>Captamos doações e patrocínios, firmamos parcerias e participamos de editais.</dd></div>
+          <div class="act"><dt>Defesa da educação infantil</dt><dd>Representamos as famílias em conselhos, fóruns e audiências públicas.</dd></div>
+        </dl>
+        <p class="areas">Atuamos nas áreas de <strong>educação, cultura, direitos da criança e do adolescente, assistência social, cidadania, voluntariado, ética, paz e direitos humanos</strong>, sempre em rede com outras entidades que cuidam da infância.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="board">
+    <div class="wrap">
+      <section class="sec" id="como-trabalhamos">
+        <h2>Como trabalhamos</h2>
+        <div>
+          <p class="lead">Com transparência e participação democrática, respeitando a dignidade de cada criança.</p>
+          <p class="principles">Seguimos os princípios da legalidade, impessoalidade, moralidade, publicidade, economicidade, eficiência, transparência, participação democrática e não discriminação.</p>
+          <p class="neutral">A AFEVE não tem vínculo político-partidário nem religioso e não participa de campanhas eleitorais.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="sec" id="participe">
+      <h2>Participe</h2>
+      <div>
+        <p class="lead">A escola fica mais forte quando as famílias participam. Toda ajuda conta, do tempo de uma tarde a uma parceria.</p>
+        <ul class="ways">
+          <li>Associe-se à AFEVE</li>
+          <li>Seja voluntária ou voluntário em eventos e oficinas</li>
+          <li>Apoie as campanhas e doações para a escola</li>
+          <li>Traga sua empresa ou instituição como parceira</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AFEVE, Associação de Famílias da EMEI Vila Estrela</span>
+    <span>Belo Horizonte, MG</span>
+  </div>
+</footer>
+
+</body>
+</html>
